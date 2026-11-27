@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+  "shunge/image",
+  "shunge/moonmasktrace/trace",
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "executable")
