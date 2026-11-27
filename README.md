@@ -8,3 +8,5 @@ MoonMaskTrace 是一款用纯 MoonBit 实现的二值图像矢量化工具，可
 ```sh
 moon run --target js cmd/main -- examples/rings.png rings.svg
 ```
+
+`examples/horse.png` 取自 scikit-image，由 Andreas Preuss 创作并按 CC0 提供。[样本说明](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.horse)
