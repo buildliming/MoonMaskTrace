@@ -10,3 +10,5 @@ moon run --target js cmd/main -- examples/rings.png rings.svg
 ```
 
 `examples/horse.png` 取自 scikit-image，由 Andreas Preuss 创作并按 CC0 提供。[样本说明](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.horse)
+
+`examples/moonvision-input.png` 和 `examples/moonvision-letterbox.png` 是 MoonVision 0.2.5 的 `letterbox_7x7_True` 用例中，变换前后类别 `2` 的掩码。[MoonVision 用例](https://github.com/buildliming/moonvision/blob/v0.2.5/verification/extended_augmentation_reference.json)
