@@ -64,7 +64,7 @@ moon run --target js cmd/main -- rasterize classes.json restored-classes.png
 moon run --target js cmd/main -- compare-labels examples/labels.png restored-classes.png
 ```
 
-输入为不透明灰度 PNG，解码后的灰度 `0..255` 就是类别编号。灰度调色板图片按解码后的灰度值读取。`--background` 默认取 0。SVG 按类别分别生成带 `data-label` 的独立路径，JSON 往返保留实际类别编号。多类回栅只扫描每层的轮廓事件和实际填充跨度，重叠时报告类别和坐标。`compare-labels` 对比两张同尺寸标签图并输出总体匹配数、差异数和逐类 IoU、Dice，包含两张图出现过的全部标签。
+输入为不透明灰度 PNG，解码后的灰度 `0..255` 就是类别编号。低于 8 位的灰度样本会扩展到 `0..255`，灰度调色板图片按调色板的灰度值读取。`labels` 和 `compare-labels` 拒绝 16 位 PNG，以免丢弃样本低字节后合并不同类别。`--background` 默认取 0。SVG 按类别分别生成带 `data-label` 的独立路径，JSON 往返保留实际类别编号。多类回栅只扫描每层的轮廓事件和实际填充跨度，重叠时报告类别和坐标。`compare-labels` 对比两张同尺寸标签图并输出总体匹配数、差异数和逐类 IoU、Dice，包含两张图出现过的全部标签。
 
 轮廓 JSON v1 包含 `version`、`kind`、`width`、`height`、`background` 和 `layers`。`kind` 为 `binary` 或 `labels`，每层包含 `label` 与 `rings`。每个环包含 `hole` 和整数 `points`，序列末点隐式连接首点。回栅检查边界、轴对齐和类别重叠，填充结果由环的奇偶覆盖决定。
 
@@ -103,7 +103,7 @@ moon run --target js cmd/main -- crop rings.json window.png 8 8 23 23
 ## 调用核心库
 
 ```sh
-moon add shunge/moonmasktrace@0.4.0
+moon add shunge/moonmasktrace@0.4.1
 ```
 
 在 `moon.pkg` 中导入 `"shunge/moonmasktrace/trace" @trace`。核心库直接接收行优先排列的布尔掩码，`true` 为前景。

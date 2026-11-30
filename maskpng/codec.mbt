@@ -16,10 +16,17 @@ pub(all) struct GrayLabels {
 }
 
 ///|
-/// Decode an opaque grayscale PNG into category IDs. RGB pixels with equal
-/// channels are accepted. Colors and transparency are rejected so they cannot
-/// silently change label IDs. Indexed PNGs are read as decoded gray values.
+/// Decode opaque PNG pixels into 8-bit grayscale category IDs. Packed gray
+/// samples expand to the 0..255 range, and indexed pixels use their palette
+/// colors. RGB pixels must have equal channels. Sixteen-bit PNGs are rejected
+/// because the image decoder would discard the low byte of each sample.
 pub fn decode_labels(data : Bytes) -> GrayLabels raise {
+  // The bit depth follows the width and height in the first IHDR chunk.
+  if data.length() >= 33 &&
+    data.has_prefix(b"\x89PNG\x0D\x0A\x1A\x0A\x00\x00\x00\x0DIHDR"[:]) &&
+    data[24] == b'\x10' {
+    raise Failure::Failure("16-bit PNG samples are unsupported for label masks")
+  }
   let image = @image.decode_png(data)
   let count = image.width * image.height
   let source = image.data

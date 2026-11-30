@@ -16,7 +16,7 @@ OUTPUT = ROOT / "out" / "verification"
 CLI = ["moon", "run", "--target", "js", "cmd/main", "--"]
 
 
-def run_cli(*args, expected_code=0):
+def run_cli(*args, expected_code=0, error_message=None):
     result = subprocess.run(
         [*CLI, *map(str, args)],
         cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=30,
@@ -25,6 +25,8 @@ def run_cli(*args, expected_code=0):
         raise RuntimeError(f"{args}: exit {result.returncode}\n{result.stderr}")
     if expected_code != 0 and not result.stderr.strip():
         raise RuntimeError(f"{args}: expected an error message")
+    if error_message is not None and error_message not in result.stderr:
+        raise RuntimeError(f"{args}: unexpected error message\n{result.stderr}")
     return result.stdout
 
 
@@ -302,6 +304,24 @@ def verify_label_png_layouts():
     print("PASS lossless grayscale label read in PNG channel layouts")
 
 
+def verify_label_png_precision():
+    size = (3, 1)
+    source = OUTPUT / "labels-16-bit.png"
+    Image.frombytes("I;16", size, b"\x01\x00\x02\x00\xff\xff").save(source)
+    reference = OUTPUT / "labels-8-bit.png"
+    Image.frombytes("L", size, bytes([1, 2, 255])).save(reference)
+    document = OUTPUT / "labels-precision.json"
+    run_cli("labels", reference, document, "--format", "json", "--verify")
+    before = document.read_bytes()
+    error = "16-bit PNG samples are unsupported for label masks"
+    run_cli("labels", source, document, "--format", "json", "--verify",
+            expected_code=1, error_message=error)
+    if document.read_bytes() != before:
+        raise RuntimeError("Unsupported label precision replaced an existing output")
+    run_cli("compare-labels", reference, source, expected_code=1, error_message=error)
+    verify_svg("luma-16-bit", source, size, bytes([255, 255, 0]))
+
+
 def verify_photo():
     examples = ROOT / "examples"
     mask = examples / "blue-marble-mask.png"
@@ -353,6 +373,7 @@ def main():
     verify_svg_import()
     verify_crop_workflow()
     verify_label_png_layouts()
+    verify_label_png_precision()
     verify_photo()
 
 
