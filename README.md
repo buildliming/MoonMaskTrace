@@ -16,6 +16,23 @@ moon run --target js cmd/main -- icon.png icon.svg --mode alpha --threshold 128
 
 默认用 `--mode luma --threshold 128` 提取深色区域。亮度是 `floor((299R + 587G + 114B) / 1000)`，像素须满足 `luma < threshold` 且 `alpha > 0`。透明图标可用 `--mode alpha`，保留 `alpha >= threshold` 的像素。阈值是 0 到 255 的整数。CLI 用 `shunge/image` 解码 PNG，用 Node.js 读写文件。参数错误返回 2，转换错误返回 1。[解码库文档](https://mooncakes.io/docs/shunge/image)
 
+## 真实照片示例
+
+用阿波罗 17 号拍摄的地球照片提取地球外轮廓。反转亮度阈值保留明亮的地球，连通区域清理去除暗背景中的噪点并填补边缘内的小孔。右图把提取出的轮廓叠加回照片。
+
+| 实拍照片 | 提取的轮廓 |
+| --- | --- |
+| ![阿波罗 17 号实拍地球](examples/blue-marble.png) | ![地球照片上的青色轮廓](examples/blue-marble-overlay.png) |
+
+```sh
+moon run --target js cmd/main -- trace examples/blue-marble.png blue-marble.svg --threshold 10 --invert --min-component-area 64 --max-hole-area 64 --verify
+moon run --target js cmd/main -- svg-import blue-marble.svg blue-marble-mask.png
+```
+
+[SVG 路径](examples/blue-marble.svg) · [二值掩码](examples/blue-marble-mask.png)
+
+原始照片编号 `AS17-148-22727`，缩放为 360 × 360 后转存为 PNG。Image courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center. [NASA 原始照片](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=AS17&roll=148&frame=22727) · [使用说明](https://eol.jsc.nasa.gov/FAQ/)
+
 ## 提取、清理和检查掩码
 
 ```sh

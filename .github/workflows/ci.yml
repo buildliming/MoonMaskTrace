@@ -66,6 +66,8 @@ jobs:
               'LICENSE', 'README.md', 'moon.mod', 'cmd/main/moon.pkg',
               'examples/horse.png', 'examples/labels.png', 'examples/rings.png',
               'examples/moonvision-input.png', 'examples/moonvision-letterbox.png',
+              'examples/blue-marble.png', 'examples/blue-marble.svg',
+              'examples/blue-marble-mask.png', 'examples/blue-marble-overlay.png',
               'tools/verify_cli.py', 'tools/verify_coco_reference.py',
           }
           required.update(f'{package}/moon.pkg' for package in (

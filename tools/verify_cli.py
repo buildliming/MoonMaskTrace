@@ -302,6 +302,24 @@ def verify_label_png_layouts():
     print("PASS lossless grayscale label read in PNG channel layouts")
 
 
+def verify_photo():
+    examples = ROOT / "examples"
+    mask = examples / "blue-marble-mask.png"
+    svg = examples / "blue-marble.svg"
+    with Image.open(mask) as image:
+        size = image.size
+        expected = image.convert("L").tobytes()
+    verify_svg(
+        "blue-marble", examples / "blue-marble.png", size,
+        bytes(255 - value for value in expected),
+        "--threshold", "10", "--invert", "--min-component-area", "64",
+        "--max-hole-area", "64", "--verify",
+    )
+    restored = OUTPUT / "blue-marble-restored.png"
+    run_cli("svg-import", svg, restored)
+    verify_restored_png(restored, size, expected)
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name in ("rings", "horse", "moonvision-input", "moonvision-letterbox"):
@@ -335,6 +353,7 @@ def main():
     verify_svg_import()
     verify_crop_workflow()
     verify_label_png_layouts()
+    verify_photo()
 
 
 if __name__ == "__main__":
