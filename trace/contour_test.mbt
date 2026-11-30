@@ -10,7 +10,11 @@ fn mask_from_rows(rows : Array[String]) -> @trace.Mask {
 }
 
 ///|
-fn pixel_center_is_filled(rings : Array[@trace.Ring], x : Int, y : Int) -> Bool {
+fn pixel_center_is_filled(
+  rings : Array[@trace.Ring],
+  x : Int32,
+  y : Int32,
+) -> Bool {
   // Double the coordinates to sample the pixel center without rounding.
   let sample_x = x * 2 + 1
   let sample_y = y * 2 + 1

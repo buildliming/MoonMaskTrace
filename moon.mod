@@ -1,6 +1,6 @@
 name = "shunge/moonmasktrace"
 
-version = "0.1.0"
+version = "0.4.0"
 
 import {
   "shunge/image@0.2.0",
@@ -14,4 +14,4 @@ repository = "https://github.com/buildliming/MoonMaskTrace"
 
 keywords = [ "image", "mask", "svg", "contour" ]
 
-description = "Trace binary image masks into editable pixel-aligned SVG paths with holes."
+description = "Clean, trace, rasterize, and compare binary and categorical image masks."

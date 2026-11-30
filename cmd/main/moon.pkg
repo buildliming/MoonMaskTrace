@@ -1,7 +1,15 @@
 import {
   "moonbitlang/core/env",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
   "moonbitlang/core/string",
   "shunge/image",
+  "shunge/moonmasktrace/coco",
+  "shunge/moonmasktrace/geometry",
+  "shunge/moonmasktrace/mask",
+  "shunge/moonmasktrace/maskpng",
+  "shunge/moonmasktrace/raster",
+  "shunge/moonmasktrace/svgmask",
   "shunge/moonmasktrace/trace",
 }
 
